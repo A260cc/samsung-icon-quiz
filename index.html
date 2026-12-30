@@ -649,6 +649,21 @@ const LABELS = ["①", "②", "③", "④"];
 const $ = (id) => document.getElementById(id);
 
 let spriteUrl = "./sprite-hd.webp?v=hd1";
+let sheetMap = {};
+let singleQuestionMap = {};
+let usingFallback = false;
+
+let prefs = { count: 10, sound: true, dark: false };
+try {
+  const saved = JSON.parse(localStorage.getItem("samsung_canvas_prefs_v1") || "null");
+  if (saved) prefs = { ...prefs, ...saved };
+} catch {}
+function savePrefs() {
+  try { localStorage.setItem("samsung_canvas_prefs_v1", JSON.stringify(prefs)); } catch {}
+}
+
+let round = { deck: [], idx: 0, score: 0, answered: false, choiceOrder: [1, 2, 3, 4], log: [], isReview: false };
+let lastWrongQuestions = [];
 let audioCtx = null;
 
 function playSound(ok) {
